@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dukaa · Votre boutique en ligne, les commandes sur WhatsApp</title>
+<meta name="description" content="Créez votre boutique en ligne en 2 minutes. Vos clients commandent depuis un lien, la commande arrive sur votre WhatsApp. 14 jours gratuits, puis 10 $ par mois.">
+<meta property="og:title" content="dukaa · Votre boutique en ligne">
+<meta property="og:description" content="Les commandes arrivent sur WhatsApp. 14 jours gratuits, puis 10 $ par mois.">
+<meta property="og:image" content="/assets/icone-512.png">
+<meta name="theme-color" content="#F6F1E9">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/dukaa.css">
+<style>
+  .enveloppe { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header.haut { position: sticky; top: 0; z-index: 10; background: rgba(246,241,233,.94); border-bottom: 1px solid var(--trait); }
+  header.haut .enveloppe { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  header.haut img { height: 30px; width: auto; }
+  header.haut nav { display: flex; gap: 4px; align-items: center; }
+  header.haut nav .btn { white-space: nowrap; }
+  @media (max-width: 479px) { header.haut nav .btn-action { display: none; } header.haut nav .btn-texte { border: 1px solid var(--trait); background: #fff; color: var(--encre); padding: 0 14px; } }
+  .demo-panier { gap: 8px; }
+
+  .accroche { padding: 48px 0 56px; }
+  .accroche .grille { display: grid; gap: 40px; align-items: center; }
+  .surtitre { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--encre-2); margin-bottom: 18px; }
+  .surtitre::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--safran); }
+  .accroche h1 { font-size: 40px; max-width: 14ch; }
+  .accroche h1 span { color: var(--malachite); }
+  .accroche .sous { margin-top: 18px; font-size: 18px; color: var(--encre-2); max-width: 34ch; }
+  .accroche .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .accroche .garanties { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--encre-3); }
+  .accroche .garanties span::before { content: "—  "; color: var(--trait); }
+  .accroche .garanties span:first-child::before { content: ""; }
+
+  /* Téléphone de démonstration */
+  .telephone { justify-self: center; width: 300px; border: 1px solid var(--encre); border-radius: 38px; padding: 10px; background: var(--encre); }
+  .ecran { background: var(--sable); border-radius: 29px; overflow: hidden; height: 590px; display: flex; flex-direction: column; }
+  .ecran .barre { height: 26px; display: flex; justify-content: center; align-items: center; }
+  .ecran .barre i { width: 80px; height: 6px; border-radius: 6px; background: var(--encre); opacity: .9; }
+  .demo-tete { padding: 10px 16px 14px; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid var(--trait); }
+  .demo-logo { width: 40px; height: 40px; border-radius: 10px; background: #A63A1F; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+  .demo-tete b { display: block; font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+  .demo-tete small { color: var(--encre-3); font-size: 12px; }
+  .demo-cats { display: flex; gap: 6px; padding: 12px 16px 4px; }
+  .demo-cats span { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--trait); background: #fff; }
+  .demo-cats span.on { background: #A63A1F; color: #fff; border-color: #A63A1F; }
+  .demo-liste { padding: 8px 16px; display: grid; gap: 8px; flex: 1; }
+  .demo-prod { display: grid; grid-template-columns: 56px 1fr auto; gap: 10px; align-items: center; background: #fff; border: 1px solid var(--trait); border-radius: 12px; padding: 8px; }
+  .demo-prod .ph { width: 56px; height: 56px; border-radius: 9px; }
+  .demo-prod b { display: block; font-size: 14px; font-weight: 600; }
+  .demo-prod small { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--encre-2); }
+  .demo-prod .plus { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--trait); display: grid; place-items: center; font-weight: 700; }
+  .demo-prod .qte { min-width: 32px; height: 32px; border-radius: 9px; background: #A63A1F; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .demo-panier { margin: 8px 12px 12px; background: #A63A1F; color: #fff; border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .demo-pied { text-align: center; font-size: 11px; color: var(--encre-3); padding-bottom: 10px; }
+
+  section.bloc { padding: 56px 0; border-top: 1px solid var(--trait); }
+  section.bloc h2 { font-size: 30px; max-width: 20ch; }
+  section.bloc .intro { margin-top: 10px; color: var(--encre-2); max-width: 52ch; }
+
+  .etapes { margin-top: 28px; display: grid; gap: 12px; counter-reset: e; }
+  .etape { padding: 20px; }
+  .etape .n { font-family: var(--mono); font-size: 13px; color: var(--malachite); }
+  .etape h3 { font-size: 20px; margin-top: 8px; }
+  .etape p { margin-top: 6px; color: var(--encre-2); }
+
+  .whatsapp-msg { margin-top: 28px; max-width: 360px; background: #fff; border: 1px solid var(--trait); border-radius: 14px; padding: 16px; font-size: 15px; line-height: 1.55; }
+  .whatsapp-msg .mono { color: var(--malachite); }
+
+  .prix { margin-top: 28px; display: grid; gap: 16px; }
+  .prix .offre { padding: 24px; }
+  .prix .chiffre { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; margin-top: 10px; }
+  .prix .chiffre small { font-size: 18px; font-weight: 600; letter-spacing: 0; color: var(--encre-2); }
+  .prix ul { list-style: none; padding: 0; margin: 20px 0 24px; display: grid; gap: 10px; }
+  .prix li { padding-left: 22px; position: relative; }
+  .prix li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 6px; border-left: 2px solid var(--malachite); border-bottom: 2px solid var(--malachite); transform: rotate(-45deg); }
+  .argent { padding: 24px; background: var(--encre); color: var(--sable); border-color: var(--encre); }
+  .argent h3 { font-size: 22px; color: #fff; }
+  .argent p { margin-top: 10px; color: #D8D0C4; }
+  .argent .trait-safran { width: 36px; height: 4px; background: var(--safran); border-radius: 2px; margin-bottom: 16px; }
+
+  .faq { margin-top: 24px; display: grid; gap: 8px; max-width: 720px; }
+  .faq details { background: #fff; border: 1px solid var(--trait); border-radius: 12px; }
+  .faq summary { cursor: pointer; list-style: none; padding: 16px 48px 16px 18px; font-weight: 600; position: relative; min-height: 44px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 18px; top: 13px; font-size: 22px; font-weight: 400; color: var(--encre-3); }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { padding: 0 18px 16px; color: var(--encre-2); }
+
+  .final { padding: 64px 0; border-top: 1px solid var(--trait); text-align: left; }
+  .final h2 { font-size: 32px; max-width: 18ch; }
+  .final .btn { margin-top: 22px; }
+  footer { border-top: 1px solid var(--trait); padding: 24px 0 40px; font-size: 14px; color: var(--encre-3); }
+  footer .enveloppe { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+  footer img { height: 22px; width: auto; }
+
+  @media (min-width: 760px) {
+    .accroche { padding: 72px 0 80px; }
+    .accroche .grille { grid-template-columns: 1.15fr 1fr; }
+    .accroche h1 { font-size: 60px; }
+    .etapes { grid-template-columns: repeat(3, 1fr); }
+    .prix { grid-template-columns: 1fr 1fr; }
+    section.bloc h2 { font-size: 38px; }
+    .final h2 { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+<header class="haut">
+  <div class="enveloppe">
+    <a href="/" aria-label="dukaa, accueil"><img src="/assets/dukaa-logo.png" alt="dukaa" width="144" height="30"></a>
+    <nav>
+      <a class="btn btn-texte" href="/app">Se connecter</a>
+      <a class="btn btn-action btn-petit" href="/app?inscription=1">Créer ma boutique</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="accroche">
+    <div class="enveloppe grille">
+      <div>
+        <div class="surtitre">Boutiques, restaurants, pharmacies, quincailleries</div>
+        <h1>Votre boutique en ligne. <span>Les commandes arrivent sur WhatsApp.</span></h1>
+        <p class="sous">Vous ajoutez vos produits avec une photo et un prix. Vous partagez votre lien. Vos clients commandent, et vous recevez tout sur votre téléphone.</p>
+        <div class="actions">
+          <a class="btn btn-action" href="/app?inscription=1">Créer ma boutique</a>
+          <a class="btn btn-ligne" href="#comment">Voir comment ça marche</a>
+        </div>
+        <div class="garanties"><span>Prête en 2 minutes</span><span>14 jours gratuits</span><span>Sans carte bancaire</span></div>
+      </div>
+
+      <div class="telephone" aria-hidden="true">
+        <div class="ecran">
+          <div class="barre"><i></i></div>
+          <div class="demo-tete">
+            <div class="demo-logo">M</div>
+            <div><b>Pâtisserie Mama Furaha</b><small>Goma · Himbi</small></div>
+          </div>
+          <div class="demo-cats"><span class="on">Tout</span><span>Gâteaux</span><span>Pains</span><span>Boissons</span></div>
+          <div class="demo-liste">
+            <div class="demo-prod"><div class="ph" style="background:#E9C9A0"></div><div><b>Gâteau au chocolat</b><small>25 000 FC</small></div><div class="qte">1</div></div>
+            <div class="demo-prod"><div class="ph" style="background:#F1DDB8"></div><div><b>Pain au lait (6)</b><small>4 500 FC</small></div><div class="qte">2</div></div>
+            <div class="demo-prod"><div class="ph" style="background:#D9B48A"></div><div><b>Beignets (10)</b><small>2 000 FC</small></div><div class="plus">+</div></div>
+            <div class="demo-prod"><div class="ph" style="background:#C98E5A"></div><div><b>Jus de maracuja</b><small>2 000 FC</small></div><div class="qte">1</div></div>
+          </div>
+          <div class="demo-panier"><span>Panier · 4 articles</span><span>36 000 FC</span></div>
+          <div class="demo-pied">Propulsé par dukaa</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="comment">
+    <div class="enveloppe">
+      <h2>Trois étapes, et vous vendez.</h2>
+      <p class="intro">Pas besoin d'ordinateur ni de site internet. Tout se fait depuis votre téléphone.</p>
+      <div class="etapes">
+        <div class="carte etape"><div class="n">01</div><h3>Créez votre boutique</h3><p>Le nom de votre commerce, votre numéro WhatsApp et votre monnaie. C'est tout.</p></div>
+        <div class="carte etape"><div class="n">02</div><h3>Ajoutez vos produits</h3><p>Une photo, un nom, un prix. Vous les rangez par catégorie et vous masquez ce qui manque.</p></div>
+        <div class="carte etape"><div class="n">03</div><h3>Partagez votre lien</h3><p>Dans vos statuts, vos groupes, ou avec le QR code sur votre comptoir. Les commandes arrivent sur WhatsApp.</p></div>
+      </div>
+      <div class="whatsapp-msg">
+        <p class="muet petit">Ce que vous recevez sur WhatsApp</p>
+        <p style="margin-top:8px">Nouvelle commande <span class="mono">K7P2</span><br>
+        1 × Gâteau au chocolat — 25 000 FC<br>
+        2 × Pain au lait (6) — 9 000 FC<br>
+        1 × Jus de maracuja — 2 000 FC<br>
+        <b class="num">Total : 36 000 FC</b><br>
+        Nom : Esther K.<br>Adresse : Av. du Lac 14, Himbi</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="prix">
+    <div class="enveloppe">
+      <h2>Un seul prix, sans surprise.</h2>
+      <div class="prix">
+        <div class="carte offre">
+          <p class="etiquette">Dukaa</p>
+          <div class="chiffre">10 $ <small>par mois</small></div>
+          <p class="muet" style="margin-top:8px">Les 14 premiers jours sont gratuits. Sans carte bancaire.</p>
+          <ul>
+            <li>Produits et commandes sans limite</li>
+            <li>Commandes sur WhatsApp, avec un numéro et le bon total</li>
+            <li>Tableau de bord : ventes du jour, de la semaine</li>
+            <li>Votre lien, vos couleurs, votre QR code</li>
+          </ul>
+          <a class="btn btn-action btn-plein" href="/app?inscription=1">Commencer gratuitement</a>
+        </div>
+        <div class="carte argent">
+          <div class="trait-safran"></div>
+          <h3>On ne touche jamais votre argent.</h3>
+          <p>Vos clients vous paient directement, comme d'habitude : en espèces, par Mobile Money ou à la livraison. Dukaa ne prend aucune commission sur vos ventes.</p>
+          <p>Vous payez seulement l'abonnement de 10 $ par mois, quand vous êtes satisfait.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="faq">
+    <div class="enveloppe">
+      <h2>Questions fréquentes</h2>
+      <div class="faq">
+        <details><summary>Mes clients doivent-ils installer une application ?</summary><p>Non. Ils ouvrent votre lien, choisissent leurs produits et envoient la commande sur WhatsApp. Ça marche sur tous les téléphones.</p></details>
+        <details><summary>Comment mes clients me paient-ils ?</summary><p>Comme vous le faites déjà : en espèces, par Mobile Money (M-Pesa, Orange Money, Airtel Money) ou à la livraison. L'argent va directement chez vous.</p></details>
+        <details><summary>Quelle monnaie puis-je utiliser ?</summary><p>Franc congolais, dollar, franc CFA, shilling, franc rwandais ou burundais, naira, cedi. Vous la choisissez à la création.</p></details>
+        <details><summary>Que se passe-t-il après les 14 jours ?</summary><p>Vous payez 10 $ pour le mois suivant. Si vous ne payez pas, votre boutique arrête de prendre des commandes, mais vos produits et votre historique restent gardés.</p></details>
+        <details><summary>Je perds mes commandes si internet coupe ?</summary><p>Non. Chaque commande est gardée dans votre tableau de bord. Si la connexion est mauvaise, le client peut quand même vous l'envoyer sur WhatsApp.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="enveloppe">
+      <h2>Votre boutique peut être en ligne avant ce soir.</h2>
+      <a class="btn btn-action" href="/app?inscription=1">Créer ma boutique</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="enveloppe">
+    <img src="/assets/dukaa-logo.png" alt="dukaa" width="106" height="22">
+    <span>Une question ? Écrivez-nous sur WhatsApp au <a href="https://wa.me/243971601855">+243 971 601 855</a></span>
+  </div>
+</footer>
+</body>
+</html>

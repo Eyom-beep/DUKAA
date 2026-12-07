@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutique · dukaa</title>
+<meta name="description" content="Commandez en ligne, la commande part sur WhatsApp.">
+<meta name="theme-color" content="#F6F1E9">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/dukaa.css">
+<style>
+  :root { --theme: #0B6B4F; --sur-theme: #fff; --fond: var(--sable); --surface: #fff; --texte: var(--encre); --texte-2: var(--encre-2); --texte-3: var(--encre-3); --ligne: var(--trait); }
+  body.sombre { --fond: #14110F; --surface: #1E1A17; --texte: #F6F1E9; --texte-2: #D8D0C4; --texte-3: #A39A8F; --ligne: #3A332D; }
+  body { background: var(--fond); color: var(--texte); padding-bottom: 96px; }
+  .page { max-width: 640px; margin: 0 auto; }
+  .tete { padding: 24px 20px 18px; display: flex; gap: 14px; align-items: center; }
+  .logo { width: 60px; height: 60px; border-radius: 14px; flex: none; object-fit: cover; background: var(--theme); color: var(--sur-theme); display: grid; place-items: center; font-weight: 800; font-size: 26px; border: 1px solid var(--ligne); }
+  .tete h1 { font-size: 24px; }
+  .tete .lieu { color: var(--texte-3); font-size: 15px; margin-top: 2px; }
+  .descr { padding: 0 20px 16px; color: var(--texte-2); white-space: pre-line; }
+  .cats { display: flex; gap: 8px; overflow-x: auto; padding: 4px 20px 14px; scrollbar-width: none; position: sticky; top: 0; background: var(--fond); z-index: 5; border-bottom: 1px solid var(--ligne); }
+  .cats::-webkit-scrollbar { display: none; }
+  .cats button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ligne); background: var(--surface); color: var(--texte); font: 600 14px var(--titre); cursor: pointer; }
+  .cats button[aria-pressed=true] { background: var(--theme); color: var(--sur-theme); border-color: var(--theme); }
+  .liste { padding: 16px 20px; display: grid; gap: 10px; }
+  .groupe-titre { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--texte-3); margin: 10px 0 2px; }
+  .prod { display: grid; grid-template-columns: 84px 1fr; gap: 14px; padding: 10px; background: var(--surface); border: 1px solid var(--ligne); border-radius: 14px; }
+  .prod .photo { width: 84px; height: 84px; border-radius: 10px; object-fit: cover; background: var(--ligne); }
+  .prod .photo.vide { display: grid; place-items: center; color: var(--texte-3); font-weight: 700; font-size: 22px; }
+  .prod h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .prod .d { font-size: 14px; color: var(--texte-3); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .prod .bas { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; }
+  .prod .px { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ajouter { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--ligne); background: var(--surface); color: var(--texte); font: 600 15px var(--titre); cursor: pointer; }
+  .stepper { display: inline-flex; align-items: center; border: 1px solid var(--theme); border-radius: 10px; overflow: hidden; }
+  .stepper button { width: 44px; height: 44px; border: 0; background: var(--theme); color: var(--sur-theme); font: 700 20px var(--titre); cursor: pointer; }
+  .stepper span { min-width: 36px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .barre-panier { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--fond); border-top: 1px solid var(--ligne); z-index: 20; }
+  .barre-panier button { width: 100%; max-width: 608px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; min-height: 54px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--theme); color: var(--sur-theme); font: 600 16px var(--titre); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .pied { text-align: center; padding: 28px 20px; font-size: 13px; color: var(--texte-3); }
+  .pied a { color: var(--texte-3); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+  .pied img { width: 18px; height: 18px; border-radius: 4px; }
+  .etat { padding: 64px 24px; text-align: center; color: var(--texte-2); }
+  .etat h1 { font-size: 24px; color: var(--texte); margin-bottom: 8px; }
+
+  /* Panneau panier */
+  .voile { position: fixed; inset: 0; background: rgba(20,17,15,.45); z-index: 30; }
+  .panneau { position: fixed; left: 0; right: 0; bottom: 0; max-height: 92vh; overflow-y: auto; background: var(--fond); border-radius: 18px 18px 0 0; z-index: 31; padding: 8px 20px calc(24px + env(safe-area-inset-bottom)); }
+  @media (min-width: 680px) { .panneau { left: 50%; transform: translateX(-50%); width: 600px; } }
+  .poignee { width: 44px; height: 5px; border-radius: 4px; background: var(--ligne); margin: 6px auto 14px; }
+  .panneau h2 { font-size: 22px; }
+  .lignes { margin: 16px 0; display: grid; gap: 10px; }
+  .ligne { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--ligne); }
+  .ligne .n { font-weight: 600; }
+  .ligne .st { color: var(--texte-3); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .total { display: flex; justify-content: space-between; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin: 6px 0 20px; }
+  .form { display: grid; gap: 14px; }
+  .form input, .form textarea { background: var(--surface); color: var(--texte); border-color: var(--ligne); }
+  .commander { width: 100%; min-height: 54px; border: 0; border-radius: 12px; background: var(--theme); color: var(--sur-theme); font: 600 17px var(--titre); cursor: pointer; margin-top: 6px; }
+  .commander[disabled] { opacity: .6; }
+  .confirm { text-align: center; padding: 24px 0 8px; }
+  .confirm .mono { font-size: 30px; display: block; margin: 8px 0; color: var(--theme); }
+  body.sombre .confirm .mono { color: var(--texte); }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <div class="etat" id="chargement"><p>Chargement de la boutique…</p></div>
+</div>
+<div class="barre-panier cache" id="barre"><button type="button" id="ouvrir-panier"><span id="barre-gauche">Voir le panier</span><span id="barre-total"></span></button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/assets/dukaa.js"></script>
+<script src="/assets/vitrine.js"></script>
+</body>
+</html>
